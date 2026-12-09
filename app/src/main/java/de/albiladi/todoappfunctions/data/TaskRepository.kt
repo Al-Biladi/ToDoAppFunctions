@@ -1,6 +1,8 @@
 package de.albiladi.todoappfunctions.data
 
 
+import de.albiladi.todoappfunctions.data.Task
+import de.albiladi.todoappfunctions.data.TaskDao
 
 import java.time.LocalDate
 import java.time.LocalTime
@@ -15,11 +17,9 @@ class TaskRepository(
     fun observeAll(): Flow<List<Task>> {
         return taskDao.observeAll()
     }
-
     suspend fun getAllOpenTasks(): List<Task> {
         return taskDao.getAllOpenTasks()
     }
-
     fun observeOpenTasks(
         fromDate: String,
         toDate: String
@@ -154,6 +154,6 @@ class TaskRepository(
 
     companion object {
         private val TIME_FORMAT: DateTimeFormatter =
-            DateTimeFormatter.ofPattern("HH:mm:ss")
+            DateTimeFormatter.ofPattern("HH:mm")
     }
 }

@@ -1,7 +1,7 @@
 package de.albiladi.todoappfunctions.appfunctions
 
 import androidx.annotation.RequiresApi
-import androidx.appfunctions.AppFunction
+import androidx.appfunctions.AppFunctionDeclaration
 import androidx.appfunctions.AppFunctionElementNotFoundException
 import androidx.appfunctions.AppFunctionInvalidArgumentException
 import androidx.appfunctions.AppFunctionService
@@ -11,13 +11,15 @@ import de.albiladi.todoappfunctions.data.TaskRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+
+
+
 @RequiresApi(36)
 @AppFunctionServiceEntryPoint(
     serviceName = "TodoAppFunctionService",
-    appFunctionXmlFileName = "todo_app_function_service",
+    appFunctionXmlFileName = "todo_app_function_service"
 )
-abstract class BaseTodoAppFunctionService : AppFunctionService() {
-
+abstract class BaseTodoAppFunctionService : AppFunctionService(){
     private val taskRepository by lazy {
         TaskRepository(
             TaskDatabase.getInstance(applicationContext).taskDao()
@@ -25,20 +27,22 @@ abstract class BaseTodoAppFunctionService : AppFunctionService() {
     }
 
     /**
-     * Creates a new task in the user's task list.
+     *  Creates a new task in the user's task lis.
      *
-     * @param title The required title of the task. It must not be empty.
-     * @param date The optional due date in ISO format (YYYY-MM-DD).
-     * @param time The optional due time in ISO format (HH:mm or HH:mm:ss).
-     * @return The newly created task.
-     * @throws AppFunctionInvalidArgumentException If an argument is invalid.
+     *  @param title The required title of the task. It must not be empty.
+     *  @param date The optional due date in ISO format (YYYY-MM-DD).
+     *  @param time The optional due time in ISO format (HH:mm or HH:mm:ss).
+     *  @return The newly created task.
+     *  @throws AppFunctionInvalidArgumentException If an argument is invalid.
+     *
      */
-    @AppFunction(isDescribedByKDoc = true)
+
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun createTask(
         title: String,
         date: String? = null,
         time: String? = null,
-    ): AppFunctionTask = withContext(Dispatchers.IO) {
+    ) : AppFunctionTask = withContext(Dispatchers.IO) {
         try {
             taskRepository.createTask(
                 title = title,
@@ -64,7 +68,7 @@ abstract class BaseTodoAppFunctionService : AppFunctionService() {
      * @return The open tasks matching the specified date range.
      * @throws AppFunctionInvalidArgumentException If the date range is invalid.
      */
-    @AppFunction(isDescribedByKDoc = true)
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun getOpenTasks(
         fromDate: String? = null,
         toDate: String? = null,
@@ -105,7 +109,7 @@ abstract class BaseTodoAppFunctionService : AppFunctionService() {
      * @throws AppFunctionElementNotFoundException If no task with the
      * specified ID exists.
      */
-    @AppFunction(isDescribedByKDoc = true)
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun setTaskCompleted(
         taskId: Long,
         completed: Boolean = true,
@@ -119,4 +123,5 @@ abstract class BaseTodoAppFunctionService : AppFunctionService() {
 
         updatedTask.toAppFunctionTask()
     }
+
 }
