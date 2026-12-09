@@ -36,6 +36,8 @@ Die projektweite build.gradle.kts stellt das KSP-Plug-in für die Module bereit:
 
 ```kotlin
 plugins {
+  alias(libs.plugins.android.application) apply false
+  alias(libs.plugins.kotlin.compose) apply false
   alias(libs.plugins.ksp) apply false
 }
 ```
