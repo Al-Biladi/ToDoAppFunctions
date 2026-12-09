@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import de.albiladi.todoappfunctions.data.Task
 import java.time.Instant
 import java.time.LocalDate
@@ -79,6 +80,7 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TaskApp(viewModel: TaskViewModel) {
+    val displayDateFormat = localizedDateFormat()
     val uiState by viewModel.uiState.collectAsState()
     var editedTask by remember { mutableStateOf<Task?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -114,13 +116,13 @@ private fun TaskApp(viewModel: TaskViewModel) {
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
-                        uiState.selectedDate?.format(DISPLAY_DATE_FORMAT)
-                            ?: "Alle Aufgaben"
+                        uiState.selectedDate?.format(displayDateFormat)
+                            ?: stringResource(R.string.all_tasks)
                     )
                 }
 
                 TextButton(onClick = viewModel::showAllDates) {
-                    Text("Alle")
+                    Text(stringResource(R.string.all))
                 }
             }
 
@@ -130,12 +132,12 @@ private fun TaskApp(viewModel: TaskViewModel) {
                 Tab(
                     selected = uiState.selectedTab == TaskTab.OPEN,
                     onClick = { viewModel.selectTab(TaskTab.OPEN) },
-                    text = { Text("Offen") }
+                    text = { Text(stringResource(R.string.open_tasks)) }
                 )
                 Tab(
                     selected = uiState.selectedTab == TaskTab.COMPLETED,
                     onClick = { viewModel.selectTab(TaskTab.COMPLETED) },
-                    text = { Text("Erledigt") }
+                    text = { Text(stringResource(R.string.completed_tasks)) }
                 )
             }
 
@@ -182,8 +184,8 @@ private fun TaskApp(viewModel: TaskViewModel) {
     deleteCandidate?.let { task ->
         AlertDialog(
             onDismissRequest = { deleteCandidate = null },
-            title = { Text("Aufgabe löschen?") },
-            text = { Text("„${task.title}“ wird dauerhaft gelöscht.") },
+            title = { Text(stringResource(R.string.delete_task)) },
+            text = { Text(stringResource(R.string.delete_message, task.title)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -191,12 +193,12 @@ private fun TaskApp(viewModel: TaskViewModel) {
                         deleteCandidate = null
                     }
                 ) {
-                    Text("Löschen")
+                    Text(stringResource(R.string.delete))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { deleteCandidate = null }) {
-                    Text("Abbrechen")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -216,19 +218,14 @@ private fun TaskList(
     ) {
         if (uiState.visibleTasks.isEmpty()) {
             item {
-                val status = if (uiState.selectedTab == TaskTab.OPEN) {
-                    "offenen"
-                } else {
-                    "erledigten"
+                val message = when {
+                    uiState.selectedTab == TaskTab.OPEN && uiState.selectedDate == null -> R.string.no_open_tasks
+                    uiState.selectedTab == TaskTab.OPEN -> R.string.no_open_tasks_day
+                    uiState.selectedDate == null -> R.string.no_completed_tasks
+                    else -> R.string.no_completed_tasks_day
                 }
-                val scope = if (uiState.selectedDate == null) {
-                    ""
-                } else {
-                    " für diesen Tag"
-                }
-
                 Text(
-                    text = "Keine $status Aufgaben$scope vorhanden.",
+                    text = stringResource(message),
                     modifier = Modifier.padding(24.dp)
                 )
             }
@@ -258,6 +255,7 @@ private fun TaskCard(
     modifier: Modifier = Modifier
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
+    val displayDateFormat = localizedDateFormat()
 
     val cardColor: Color = when {
         task.date == null -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
@@ -294,7 +292,7 @@ private fun TaskCard(
 
                     task.date?.let { storedDate ->
                         val dateText = LocalDate.parse(storedDate)
-                            .format(DISPLAY_DATE_FORMAT)
+                            .format(displayDateFormat)
                         val timeText = task.time
                             ?.let(LocalTime::parse)
                             ?.format(TIME_FORMAT)
@@ -303,7 +301,7 @@ private fun TaskCard(
                             text = if (timeText == null) {
                                 dateText
                             } else {
-                                "$dateText · $timeText Uhr"
+                                stringResource(R.string.date_time, dateText, timeText)
                             },
                             style = MaterialTheme.typography.bodyMedium
                         )
@@ -321,7 +319,7 @@ private fun TaskCard(
             onDismissRequest = { menuExpanded = false }
         ) {
             DropdownMenuItem(
-                text = { Text("Löschen") },
+                text = { Text(stringResource(R.string.delete)) },
                 onClick = {
                     menuExpanded = false
                     onDeleteRequest(task)
@@ -340,6 +338,7 @@ private fun TaskEditorDialog(
     onConfirm: (String, LocalDate?, LocalTime?) -> Unit
 ) {
     var title by remember(task?.id) { mutableStateOf(task?.title.orEmpty()) }
+    val displayDateFormat = localizedDateFormat()
     var date by remember(task?.id) {
         mutableStateOf(task?.date?.let(LocalDate::parse) ?: defaultDate)
     }
@@ -352,14 +351,14 @@ private fun TaskEditorDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(if (task == null) "Aufgabe hinzufügen" else "Aufgabe bearbeiten")
+            Text(if (task == null) stringResource(R.string.add_task) else stringResource(R.string.edit_task))
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Titel") },
+                    label = { Text(stringResource(R.string.task_title)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -368,7 +367,7 @@ private fun TaskEditorDialog(
                     onClick = { showDatePicker = true },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(date?.format(DISPLAY_DATE_FORMAT) ?: "Datum auswählen")
+                    Text(date?.format(displayDateFormat) ?: stringResource(R.string.select_date))
                 }
                 if (date != null) {
                     TextButton(
@@ -377,7 +376,7 @@ private fun TaskEditorDialog(
                             time = null
                         }
                     ) {
-                        Text("Kein Datum")
+                        Text(stringResource(R.string.no_date))
                     }
                 }
 
@@ -388,15 +387,15 @@ private fun TaskEditorDialog(
                 ) {
                     Text(
                         when {
-                            date == null -> "Zuerst Datum auswählen"
-                            time == null -> "Uhrzeit auswählen"
+                            date == null -> stringResource(R.string.date_first)
+                            time == null -> stringResource(R.string.select_time)
                             else -> time!!.format(TIME_FORMAT)
                         }
                     )
                 }
                 if (time != null) {
                     TextButton(onClick = { time = null }) {
-                        Text("Keine Uhrzeit")
+                        Text(stringResource(R.string.no_time))
                     }
                 }
             }
@@ -406,12 +405,12 @@ private fun TaskEditorDialog(
                 onClick = { onConfirm(title.trim(), date, time) },
                 enabled = title.isNotBlank()
             ) {
-                Text("OK")
+                Text(stringResource(R.string.ok))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Abbrechen")
+                Text(stringResource(R.string.cancel))
             }
         }
     )
@@ -437,7 +436,7 @@ private fun TaskEditorDialog(
 
         AlertDialog(
             onDismissRequest = { showTimePicker = false },
-            title = { Text("Uhrzeit auswählen") },
+            title = { Text(stringResource(R.string.select_time)) },
             text = { TimePicker(state = pickerState) },
             confirmButton = {
                 TextButton(
@@ -449,12 +448,12 @@ private fun TaskEditorDialog(
                         showTimePicker = false
                     }
                 ) {
-                    Text("OK")
+                    Text(stringResource(R.string.ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showTimePicker = false }) {
-                    Text("Abbrechen")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -489,12 +488,12 @@ private fun TaskDatePicker(
                     }
                 }
             ) {
-                Text("OK")
+                Text(stringResource(R.string.ok))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Abbrechen")
+                Text(stringResource(R.string.cancel))
             }
         }
     ) {
@@ -502,9 +501,14 @@ private fun TaskDatePicker(
     }
 }
 
-private val DISPLAY_DATE_FORMAT: DateTimeFormatter =
-    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-        .withLocale(Locale.GERMANY)
+@Composable
+private fun localizedDateFormat(): DateTimeFormatter {
+    val languageTag = stringResource(R.string.display_locale)
+    return remember(languageTag) {
+        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+            .withLocale(Locale.forLanguageTag(languageTag))
+    }
+}
 
 private val TIME_FORMAT: DateTimeFormatter =
-    DateTimeFormatter.ofPattern("HH:mm")
+    DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)

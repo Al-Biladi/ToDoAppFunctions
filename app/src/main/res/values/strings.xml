@@ -1,3 +1,26 @@
 <resources>
     <string name="app_name">ToDoAppFunctions</string>
+    <string name="all_tasks">All tasks</string>
+    <string name="all">All</string>
+    <string name="open_tasks">Open</string>
+    <string name="completed_tasks">Completed</string>
+    <string name="delete_task">Delete task?</string>
+    <string name="delete_message">“%1$s” will be permanently deleted.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="no_open_tasks">No open tasks.</string>
+    <string name="no_completed_tasks">No completed tasks.</string>
+    <string name="no_open_tasks_day">No open tasks for this day.</string>
+    <string name="no_completed_tasks_day">No completed tasks for this day.</string>
+    <string name="date_time">%1$s · %2$s</string>
+    <string name="add_task">Add task</string>
+    <string name="edit_task">Edit task</string>
+    <string name="task_title">Title</string>
+    <string name="select_date">Select date</string>
+    <string name="no_date">No date</string>
+    <string name="date_first">Select a date first</string>
+    <string name="select_time">Select time</string>
+    <string name="no_time">No time</string>
+    <string name="ok">OK</string>
+    <string name="display_locale">en-US</string>
 </resources>

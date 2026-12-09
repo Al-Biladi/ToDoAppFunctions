@@ -17,7 +17,9 @@ class TaskRepository(
     fun observeAll(): Flow<List<Task>> {
         return taskDao.observeAll()
     }
-
+    suspend fun getAllOpenTasks(): List<Task> {
+        return taskDao.getAllOpenTasks()
+    }
     fun observeOpenTasks(
         fromDate: String,
         toDate: String
