@@ -14,3 +14,42 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Android Studio / IntelliJ
+*.iml
+.idea/
+
+# Gradle
+.gradle/
+**/build/
+
+# Local configuration
+local.properties
+
+# Android build files
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Signing keys
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Secrets and credentials
+keystore.properties
+key.properties
+secrets.properties
+.env
+.env.*
+
+# Logs
+*.log
+
+# Generated packages
+*.apk
+*.aab
