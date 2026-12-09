@@ -1,4 +1,14 @@
 # AppFunctions zu einer bestehenden App hinzufügen
+
+## Video-Tutorial
+
+Erfahre, wie du Android AppFunctions 1.0.0
+mit Kotlin, Jetpack Compose und Room implementierst.
+
+[![Android AppFunctions Tutorial](https://img.youtube.com/vi/8JtFqF_xm28/0.jpg)](https://www.youtube.com/watch?v=8JtFqF_xm28)
+
+▶ Das vollständige Tutorial auf YouTube ansehen.
+
 ## Erweiterung einer To-do-App um AppFunctions.
 ## 1. Projekt vorbereiten
 
