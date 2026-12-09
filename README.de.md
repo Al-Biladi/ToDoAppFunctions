@@ -77,11 +77,30 @@ dependencies {
 
 ## 2. AppFunctions implementieren
 
-Die für AppFunctions verwendeten Datentypen werden mit `@AppFunctionSerializable` definiert. 
-Anschließend stellt ein `AppFunctionService` die gewünschten Funktionen mit `@AppFunction` bereit.
+Die für AppFunctions verwendeten Datentypen werden mit @AppFunctionSerializable(isDescribedByKDoc = true) definiert. Funktionen stellt der AppFunctionService mit @AppFunctionDeclaration(isDescribedByKDoc = true) bereit. KDoc-Beschreibungen erläutern die Funktion, ihre Parameter und Rückgabedaten in natürlicher Sprache. Der Compiler übernimmt diese Beschreibungen in die generierten Metadaten.
 
-KDoc-Beschreibungen erläutern Funktionen, Parameter und Datenfelder in natürlicher Sprache. 
-Mit `isDescribedByKDoc = true` übernimmt der Compiler diese Beschreibungen in die generierten Metadaten.
+Ausschnitt:
+
+```kotlin
+...
+/**
+ * Creates a new task in the user's task list.
+ *
+ * @param title The required, non-empty title of the task.
+ * @param date The optional due date.
+ * @param time The optional due time.
+ * @return The newly created task.
+ */
+@AppFunctionDeclaration(isDescribedByKDoc = true)
+suspend fun createTask(
+    title: String,
+    date: LocalDate? = null,
+    time: LocalTime? = null,
+): AppFunctionTask
+...
+```
+
+
 
 ## 3. Service registrieren
 
