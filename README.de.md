@@ -104,7 +104,30 @@ suspend fun createTask(
 
 ## 3. Service registrieren
 
-Der generierte AppFunctions-Service wird im `AndroidManifest.xml` registriert. 
+Der generierte AppFunctions-Service wird im `AndroidManifest.xml` registriert:
+
+```xml
+...
+<service
+            android:name=".appfunctions.TodoAppFunctionService"
+            android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+            android:exported="true"
+            tools:targetApi="36">
+
+            <property
+                android:name="android.app.appfunctions.schema"
+                android:value="app_functions_schema.xsd" />
+
+            <property
+                android:name="android.app.appfunctions.v2"
+                android:value="todo_app_function_service.xml" />
+
+            <intent-filter>
+                <action android:name="android.app.appfunctions.AppFunctionService" />
+            </intent-filter>
+        </service>
+...
+```
 
 ## 4. AppFunctions testen
 
