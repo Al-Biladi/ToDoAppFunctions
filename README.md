@@ -6,8 +6,7 @@ Read this in other languages: [Deutsch](README.de.md)
 
 ## Video tutorial
 
-Learn how to implement Android AppFunctions 1.0.0
-with Kotlin, Jetpack Compose, and Room.
+This video shows how Android AppFunctions 1.0.0 are implemented with Kotlin, Jetpack Compose, and Room.
 
 [![Android AppFunctions tutorial](https://img.youtube.com/vi/8JtFqF_xm28/0.jpg)](https://www.youtube.com/watch?v=8JtFqF_xm28)
 
