@@ -15,15 +15,20 @@ mit Kotlin, Jetpack Compose und Room implementierst.
 In `gradle/libs.versions.toml` stehen die Einträge für AppFunctions und KSP:
 
 ```toml
-[versions] 
-appfunctions = "1.0.0-alpha11" 
+
+[versions]
+...
 ksp = "2.3.10"
+appfunctions = "1.0.0"
+
 
 [libraries]
+...
 androidx-appfunctions = { module = "androidx.appfunctions:appfunctions", version.ref = "appfunctions" }
 androidx-appfunctions-compiler = { module = "androidx.appfunctions:appfunctions-compiler", version.ref = "appfunctions" }
 
 [plugins]
+...
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 ```
 
