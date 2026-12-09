@@ -46,19 +46,30 @@ In der app/build.gradle.kts wird KSP aktiviert und AppFunctions eingebunden:
 
 ```kotlin
 plugins {
+...
   alias(libs.plugins.ksp)
 }
 
 android {
-  compileSdk = 37
+    namespace = "de.albiladi.todoappfunctions"
+    compileSdk {
+        version = release(37)
+    }
 
-  defaultConfig {
-    minSdk = 26
-    targetSdk = 36
-  }
+    defaultConfig {
+        applicationId = "de.albiladi.todoappfunctions"
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 1
+        versionName = "1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+...
 }
 
 dependencies {
+...
   implementation(libs.androidx.appfunctions)
   ksp(libs.androidx.appfunctions.compiler)
 }
