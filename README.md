@@ -137,7 +137,7 @@ Register the generated AppFunctions service in `AndroidManifest.xml`:
 ```bash
 ANDROID_HOME=/home/yasser/Android/Sdk/platform-tools/
  export PATH="~/Android/Sdk/platform-tools/:$PATH"
-``
+```
 
 
 After building and installing the app, you can inspect the registered AppFunctions through ADB and invoke them directly.
