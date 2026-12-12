@@ -2,7 +2,7 @@
 
 Artikel zu Architektur, Setup und der Funktionsweise von AppFunctions als On-Device-MCP-Schnittstelle für KI-Agenten:
 
-[Android AppFunctions im praktischen Einsatz]([[https://dein-link-de.de](https://www.heise.de/ratgeber/MCP-fuer-Android-Apps-Android-AppFunctions-im-praktischen-Einsatz-11493658.html)](https://www.heise.de/ratgeber/MCP-fuer-Android-Apps-Android-AppFunctions-im-praktischen-Einsatz-11493658.html))
+[Android AppFunctions im praktischen Einsatz](https://www.heise.de/ratgeber/MCP-fuer-Android-Apps-Android-AppFunctions-im-praktischen-Einsatz-11493658.html)](https://www.heise.de/ratgeber/MCP-fuer-Android-Apps-Android-AppFunctions-im-praktischen-Einsatz-11493658.html))
 
 ## Video-Tutorial
 
