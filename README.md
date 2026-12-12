@@ -2,6 +2,8 @@
 
 Read this in other languages: [Deutsch](README.de.md)
 
+Article on architecture, setup & AppFunctions as an on-device MCP interface for AI agents (German):
+
 
 
 ## Video tutorial
