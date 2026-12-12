@@ -3,7 +3,7 @@
 Read this in other languages: [Deutsch](README.de.md)
 
 Article on architecture, setup & AppFunctions as an on-device MCP interface for AI agents (German):
-
+[Android AppFunctions im praktischen Einsatz](https://www.heise.de/ratgeber/MCP-fuer-Android-Apps-Android-AppFunctions-im-praktischen-Einsatz-11493658.html)
 
 
 ## Video tutorial
