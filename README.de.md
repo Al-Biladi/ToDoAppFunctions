@@ -1,3 +1,4 @@
+[English](README.de.md)
 # AppFunctions zu einer bestehenden App hinzufügen
 
 Artikel zu Architektur, Setup und der Funktionsweise von AppFunctions als On-Device-MCP-Schnittstelle für KI-Agenten:
